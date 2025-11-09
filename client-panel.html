@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель клиента - Beauty Salon</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">Beauty Salon - Клиент</div>
+            <div class="nav-links">
+                <span id="userName"></span>
+                <button id="logoutBtn" class="btn-secondary">Выйти</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="admin-panel">
+            <aside class="sidebar">
+                <button class="tab-btn active" data-tab="book">Записаться</button>
+                <button class="tab-btn" data-tab="appointments">Мои записи</button>
+                <button class="tab-btn" data-tab="masters">Мастера</button>
+                <button class="tab-btn" data-tab="services">Услуги</button>
+            </aside>
+
+            <div class="content">
+                <!-- Записаться на услугу -->
+                <div id="book" class="tab-content active">
+                    <div class="section-header">
+                        <h2>Записаться на услугу</h2>
+                    </div>
+                    <form id="bookingForm" class="booking-form">
+                        <div class="form-group">
+                            <label>Услуга:</label>
+                            <select id="bookingService" required>
+                                <option value="">Выберите услугу</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Мастер:</label>
+                            <select id="bookingMaster" required>
+                                <option value="">Выберите мастера</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Дата:</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Время:</label>
+                            <input type="time" id="bookingTime" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Записаться</button>
+                    </form>
+                </div>
+
+                <!-- Мои записи -->
+                <div id="appointments" class="tab-content">
+                    <div class="section-header">
+                        <h2>Мои записи</h2>
+                    </div>
+                    <div id="clientAppointmentsList" class="table-container">
+                        <!-- Записи загрузится через JS -->
+                    </div>
+                </div>
+
+                <!-- Мастера -->
+                <div id="masters" class="tab-content">
+                    <div class="section-header">
+                        <h2>Наши мастера</h2>
+                    </div>
+                    <div id="mastersList" class="table-container">
+                        <!-- Список мастеров -->
+                    </div>
+                </div>
+
+                <!-- Услуги -->
+                <div id="services" class="tab-content">
+                    <div class="section-header">
+                        <h2>Наши услуги</h2>
+                    </div>
+                    <div id="servicesList" class="table-container">
+                        <!-- Список услуг -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/client.js"></script>
+</body>
+</html>

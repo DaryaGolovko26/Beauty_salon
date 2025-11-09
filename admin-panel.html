@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора - Beauty Salon</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">Beauty Salon - Админ</div>
+            <div class="nav-links">
+                <span id="userName"></span>
+                <button id="logoutBtn" class="btn-secondary">Выйти</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="admin-panel">
+            <!-- Боковое меню -->
+            <aside class="sidebar">
+                <button class="tab-btn active" data-tab="services">Услуги</button>
+                <button class="tab-btn" data-tab="users">Пользователи</button>
+                <button class="tab-btn" data-tab="masters">Мастера</button>
+                <button class="tab-btn" data-tab="schedule">График работы</button>
+                <button class="tab-btn" data-tab="appointments">Записи</button>
+            </aside>
+
+            <!-- Основной контент -->
+            <div class="content">
+                <!-- Управление услугами -->
+                <div id="services" class="tab-content active">
+                    <div class="section-header">
+                        <h2>Управление услугами</h2>
+                        <button class="btn-primary" onclick="openServiceModal()">Добавить услугу</button>
+                    </div>
+                    <div id="servicesList" class="table-container">
+                        <!-- Список услуг загрузится через JS -->
+                    </div>
+                </div>
+
+                <!-- Управление пользователями -->
+                <div id="users" class="tab-content">
+                    <div class="section-header">
+                        <h2>Управление пользователями</h2>
+                        <button class="btn-primary" onclick="openUserModal()">Добавить пользователя</button>
+                    </div>
+                    <div id="usersList" class="table-container">
+                        <!-- Список пользователей -->
+                    </div>
+                </div>
+
+                <!-- Управление мастерами -->
+                <div id="masters" class="tab-content">
+                    <div class="section-header">
+                        <h2>Управление мастерами</h2>
+                        <button class="btn-primary" onclick="openMasterModal()">Добавить мастера</button>
+                    </div>
+                    <div id="mastersList" class="table-container">
+                        <!-- Список мастеров -->
+                    </div>
+                </div>
+
+                <!-- Управление графиками -->
+                <div id="schedule" class="tab-content">
+                    <div class="section-header">
+                        <h2>Управление графиком работы</h2>
+                        <button class="btn-primary" onclick="openScheduleModal()">Добавить график</button>
+                    </div>
+
+                    <!-- Фильтры -->
+                    <div class="filters">
+                        <div class="form-group">
+                            <label>Мастер:</label>
+                            <select id="scheduleMasterFilter" onchange="loadSchedule()">
+                                <option value="">Все мастера</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Дата с:</label>
+                            <input type="date" id="scheduleDateFrom" onchange="loadSchedule()">
+                        </div>
+                        <div class="form-group">
+                            <label>Дата по:</label>
+                            <input type="date" id="scheduleDateTo" onchange="loadSchedule()">
+                        </div>
+                    </div>
+
+                    <div id="scheduleList" class="table-container">
+                        <!-- Список графиков загрузится через JS -->
+                    </div>
+                </div>
+
+                <!-- Управление записями -->
+                <div id="appointments" class="tab-content">
+                    <div class="section-header">
+                        <h2>Управление записями</h2>
+                        <button class="btn-primary" onclick="openAppointmentModal()">Добавить запись</button>
+                    </div>
+                    <div id="appointmentsList" class="table-container">
+                        <!-- Список записей -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно для услуг -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">Добавить услугу</h3>
+            <form id="serviceForm">
+                <input type="hidden" id="serviceId">
+                <div class="form-group">
+                    <input type="text" id="serviceName" placeholder="Название услуги" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="serviceDescription" placeholder="Описание услуги"></textarea>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="servicePrice" placeholder="Цена" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="serviceDuration" placeholder="Длительность (минуты)" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="serviceActive" checked> Активна
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для пользователей -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeUserModal()">&times;</span>
+            <h3 id="userModalTitle">Добавить пользователя</h3>
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <input type="email" id="userEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="userPassword" placeholder="Пароль" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="userFullName" placeholder="ФИО" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="userPhone" placeholder="Телефон">
+                </div>
+                <div class="form-group">
+                    <select id="userRole" required>
+                        <option value="">Выберите роль</option>
+                        <option value="client">Клиент</option>
+                        <option value="master">Мастер</option>
+                        <option value="admin">Администратор</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для мастеров -->
+    <div id="masterModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeMasterModal()">&times;</span>
+            <h3 id="masterModalTitle">Добавить мастера</h3>
+            <form id="masterForm">
+                <input type="hidden" id="masterId">
+                <div class="form-group">
+                    <input type="email" id="masterEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="masterPassword" placeholder="Пароль" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="masterFullName" placeholder="ФИО" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="masterPhone" placeholder="Телефон">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="masterSpecialization" placeholder="Специализация" required>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="masterExperience" placeholder="Опыт работы (лет)" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="masterActive" checked> Активен
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для записей -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAppointmentModal()">&times;</span>
+            <h3 id="appointmentModalTitle">Добавить запись</h3>
+            <form id="appointmentForm">
+                <input type="hidden" id="appointmentId">
+                
+                <div class="form-group">
+                    <label>Клиент</label>
+                    <select id="appointmentClient" required>
+                        <option value="">Выберите клиента</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Мастер</label>
+                    <select id="appointmentMaster" required>
+                        <option value="">Выберите мастера</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Услуга</label>
+                    <select id="appointmentService" required>
+                        <option value="">Выберите услугу</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Дата</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Время</label>
+                    <input type="time" id="appointmentTime" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Статус</label>
+                    <select id="appointmentStatus" required>
+                        <option value="booked">Забронирована</option>
+                        <option value="completed">Выполнена</option>
+                        <option value="cancelled">Отменена</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-primary">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для графика работы -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeScheduleModal()">&times;</span>
+            <h3 id="scheduleModalTitle">Добавить график</h3>
+            <form id="scheduleForm">
+                <input type="hidden" id="scheduleId">
+                
+                <div class="form-group">
+                    <label>Мастер:</label>
+                    <select id="scheduleMaster" required>
+                        <option value="">Выберите мастера</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Дата:</label>
+                    <input type="date" id="scheduleDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Время начала:</label>
+                    <input type="time" id="scheduleStartTime" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Время окончания:</label>
+                    <input type="time" id="scheduleEndTime" required>
+                </div>
+                
+                <button type="submit" class="btn-primary">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

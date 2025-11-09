@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель мастера - Beauty Salon</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">Beauty Salon - Мастер</div>
+            <div class="nav-links">
+                <span id="userName"></span>
+                <button id="logoutBtn" class="btn-secondary">Выйти</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="admin-panel">
+            <aside class="sidebar">
+                <button class="tab-btn active" data-tab="appointments">Мои записи</button>
+            </aside>
+
+            <div class="content">
+                <!-- Мои записи -->
+                <div id="appointments" class="tab-content active">
+                    <div class="section-header">
+                        <h2>Мои записи</h2>
+                    </div>
+                    <div class="filters">
+                        <div class="form-group">
+                            <label>Дата:</label>
+                            <input type="date" id="appointmentDateFilter" onchange="loadMasterAppointments()">
+                        </div>
+                        <div class="form-group">
+                            <label>Статус:</label>
+                            <select id="appointmentStatusFilter" onchange="loadMasterAppointments()">
+                                <option value="">Все статусы</option>
+                                <option value="booked">Забронирована</option>
+                                <option value="completed">Выполнена</option>
+                                <option value="cancelled">Отменена</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="appointmentsList" class="table-container">
+                        <!-- Записи загрузится через JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/master.js"></script>
+</body>
+</html>
